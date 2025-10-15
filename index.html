@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mikejay Ventures</title>
+  <style>
+    /* Basic design tokens */
+    :root{--light-bg:#fdeaa0;--light-accent:#8b5e3c;--light-text:#2b1f1a;--dark-bg:#1a0f0f;--dark-accent:#7a1f1f;--dark-text:#f6efe9}
+    [data-theme='light']{--bg:var(--light-bg);--accent:var(--light-accent);--text:var(--light-text);}
+    [data-theme='dark']{--bg:var(--dark-bg);--accent:var(--dark-accent);--text:var(--dark-text);}
+
+    html,body{height:100%;margin:0;font-family: 'Poppins', 'Segoe UI', Roboto, Arial, sans-serif;background:var(--bg);color:var(--text)}
+    .app{min-height:100vh;display:flex;flex-direction:column}
+
+    /* blurred yellow welcome background */
+    .welcome{height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .welcome::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,#fff7b0,#ffdf66);filter:blur(20px);transform:scale(1.05);}
+    .welcome .content{position:relative;z-index:2;text-align:center}
+    .brand{font-size:clamp(30px,6vw,56px);font-weight:900;letter-spacing:1px}
+
+    .btn{appearance:none;border:0;padding:12px 18px;border-radius:10px;cursor:pointer;font-weight:800}
+    .btn-primary{background:var(--accent);color:#fff}
+
+    footer.site-footer{text-align:center;padding:10px;font-size:13px;opacity:0.95}
+
+    /* Register page styles */
+    .page{display:none;padding:36px;min-height:calc(100vh - 80px)}
+    .card{max-width:720px;margin:24px auto;background:rgba(255,255,255,0.75);backdrop-filter:blur(10px);padding:26px;border-radius:14px}
+    label{display:block;margin-bottom:8px;font-weight:800;font-style:italic}
+    input[type=text],input[type=password]{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);font-weight:700}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .full{grid-column:1 / -1}
+
+    /* Homepage */
+    header.hdr{display:flex;justify-content:flex-end;padding:18px;gap:12px}
+    .top-right{position:fixed;right:18px;top:18px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+    .username{background:rgba(255,255,255,0.7);padding:8px 12px;border-radius:10px;font-weight:900}
+    .menu-btn{position:relative}
+    .menu-dropdown{position:absolute;right:0;top:40px;display:none;flex-direction:column;background:rgba(255,255,255,0.85);padding:10px;border-radius:10px}
+    .menu-dropdown.show{display:flex}
+
+    .goods-wrap{max-width:1100px;margin:100px auto 40px;}
+    .goods-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .good{padding:12px;border-radius:10px;background:rgba(255,255,255,0.8);backdrop-filter:blur(6px);text-align:center}
+    .good h3{font-size:16px;margin:6px 0;font-weight:900;letter-spacing:1px}
+    .good p{margin:0;font-size:13px;font-weight:700}
+
+    /* About / Contact */
+    .about{display:none;min-height:100vh;padding:40px;background:linear-gradient(180deg,#fff9b0,#fff6a6)}
+    .contact{display:none;min-height:100vh;padding:40px;background:linear-gradient(180deg,#ffffff,#fbfbfb)}
+    .page-back{position:fixed;left:18px;top:18px;padding:8px 12px;border-radius:8px;border:0;font-weight:800;cursor:pointer}
+
+    @media (max-width:900px){.form-grid{grid-template-columns:1fr}.goods-grid{grid-template-columns:1fr}.top-right{position:static;display:flex;flex-direction:row;gap:8px;padding:12px}}
+  </style>
+</head>
+<body data-theme="light">
+  <div class="app" id="app">
+    <!-- WELCOME -->
+    <section id="welcome" class="welcome">
+      <div class="content">
+        <div class="brand">MIKEJAY VENTURES</div>
+        <div style="margin-top:18px"><button id="to-register" class="btn btn-primary">Create account</button></div>
+      </div>
+      <footer class="site-footer">Created by Frimpong Jeffrey</footer>
+    </section>
+
+    <!-- REGISTER -->
+    <section id="register" class="page">
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-weight:900;font-style:italic">Create your account</h2>
+        <form id="registerForm">
+          <div class="form-grid" style="margin-top:12px">
+            <div>
+              <label for="fullname">Full name</label>
+              <input id="fullname" type="text" required placeholder="Your full name" />
+            </div>
+            <div>
+              <label for="username">Preferred username</label>
+              <input id="username" type="text" required placeholder="Username" />
+            </div>
+            <div>
+              <label for="location">Location</label>
+              <input id="location" type="text" required placeholder="City, Country" />
+            </div>
+            <div>
+              <label>Reason for account</label>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <label style="font-weight:800"><input type="radio" name="reason" value="I want to patronize goods" required> I want to patronize goods</label>
+                <label style="font-weight:800"><input type="radio" name="reason" value="I am glancing through your collections"> I am glancing through your collections</label>
+              </div>
+            </div>
+            <div class="full">
+              <label for="password">Password</label>
+              <input id="password" type="password" required placeholder="Choose a password" />
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;margin-top:18px">
+            <button type="button" id="back-welcome" class="btn">Back</button>
+            <button type="submit" class="btn btn-primary">Create account</button>
+          </div>
+        </form>
+      </div>
+      <footer style="text-align:center;margin-top:20px">Created by Frimpong Jeffrey</footer>
+    </section>
+
+    <!-- HOMEPAGE -->
+    <section id="home" style="display:none;">
+      <header class="hdr">
+        <button id="theme-toggle" class="btn">Toggle theme</button>
+      </header>
+
+      <div class="top-right">
+        <div id="userTag" class="username">GUEST</div>
+        <div class="menu-btn">
+          <button id="menuToggle" class="btn">Menu ▾</button>
+          <div id="menuDrop" class="menu-dropdown">
+            <button class="btn nav-about" data-nav="about">About</button>
+            <button class="btn nav-contact" data-nav="contact">Contact us</button>
+          </div>
+        </div>
+      </div>
+
+      <main>
+        <div class="goods-wrap">
+          <h1 style="text-align:center;font-weight:900">OUR GOODS</h1>
+          <div class="goods-grid" id="goodsGrid">
+            <!-- goods injected by script -->
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">Created by Frimpong Jeffrey</footer>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <button class="page-back" id="about-back">← Home</button>
+      <div style="max-width:900px;margin:60px auto;background:rgba(255,255,255,0.85);padding:24px;border-radius:12px;backdrop-filter:blur(6px)">
+        <h2>About Mikejay Ventures</h2>
+        <p>At Mikejay ventures, our mission is to deliver high-quality products and services that elevate your experience. We are committed to excellence, integrity, and customer satisfaction. Our team of dedicated professionals is passionate about what they do and strives to exceed your expectations every time.</p>
+
+        <h3>Our Services</h3>
+        <p>We offer a range of services designed to cater to diverse needs:</p>
+        <p>- All these services falls under one umbrella, delivering hardwares such as doorlocks, claw hammers, glues, pincers, spanners and other such tools and materials</p>
+
+        <h3>Why Choose Us?</h3>
+        <ul>
+          <li><strong>Expert Team:</strong> Our skilled professionals bring years of experience and knowledge to the table.</li>
+          <li><strong>Customer-Centric Approach:</strong> We prioritize your needs and work tirelessly to ensure your satisfaction.</li>
+          <li><strong>Quality Assurance:</strong> We adhere to the highest standards in all our offerings, ensuring top-notch quality.</li>
+        </ul>
+      </div>
+      <footer style="text-align:center;margin-top:24px">Created by Frimpong Jeffrey</footer>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <button class="page-back" id="contact-back">← Home</button>
+      <div style="max-width:900px;margin:60px auto;background:rgba(255,255,255,0.95);padding:24px;border-radius:12px;backdrop-filter:blur(6px)">
+        <h2>Contact us</h2>
+        <p>If you have any inquiries or require assistance, please don’t hesitate to reach out:</p>
+        <ul>
+          <li><strong>Email:</strong> Mikejay82@gmail.com</li>
+          <li><strong>Phone:</strong> 0243905338 / 0594854532</li>
+          <li><strong>WhatsApp:</strong> http://wa.me/+233243905338</li>
+        </ul>
+        <p>Thank you for considering Mikejay ventures. We look forward to serving you!</p>
+      </div>
+      <footer style="text-align:center;margin-top:24px">Created by Frimpong Jeffrey</footer>
+    </section>
+  </div>
+
+  <script>
+    // SPA helpers
+    const sections = {welcome:document.getElementById('welcome'), register:document.getElementById('register'), home:document.getElementById('home'), about:document.getElementById('about'), contact:document.getElementById('contact')}
+    function show(name){ Object.values(sections).forEach(s=>s.style.display='none'); sections[name].style.display='block'; window.scrollTo(0,0); }
+
+    // initial navigation
+    document.getElementById('to-register').onclick = ()=> show('register');
+    document.getElementById('back-welcome').onclick = ()=> show('welcome');
+
+    // registration handling
+    document.getElementById('registerForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const full = document.getElementById('fullname').value.trim();
+      const user = document.getElementById('username').value.trim();
+      const loc = document.getElementById('location').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      const reason = Array.from(document.querySelectorAll('input[name=reason]')).find(r=>r.checked);
+      if(!full||!user||!loc||!pass||!reason){ alert('Please complete all fields and choose a reason.'); return; }
+      const profile = {full,user,loc,reason:reason.value}; localStorage.setItem('mj_profile', JSON.stringify(profile));
+      document.getElementById('userTag').textContent = user.toUpperCase();
+      show('home');
+    });
+
+    // menu toggle
+    const menuToggle = document.getElementById('menuToggle'); const menuDrop = document.getElementById('menuDrop');
+    menuToggle.addEventListener('click', ()=> menuDrop.classList.toggle('show'));
+    document.querySelectorAll('.menu-dropdown button').forEach(b=> b.addEventListener('click',(e)=>{
+      const nav = e.currentTarget.getAttribute('data-nav'); if(nav==='about') show('about'); else show('contact'); menuDrop.classList.remove('show');
+    }));
+
+    // back buttons
+    document.getElementById('about-back').addEventListener('click', ()=> show('home'));
+    document.getElementById('contact-back').addEventListener('click', ()=> show('home'));
+
+    // theme toggle (light tinted brown and reddish black dark)
+    document.getElementById('theme-toggle').addEventListener('click', ()=>{
+      const el = document.documentElement; const cur = el.getAttribute('data-theme'); el.setAttribute('data-theme', cur==='light' ? 'dark' : 'light');
+    });
+
+    // goods data (list provided) distributed into 3 columns vertically
+    const goods = [
+      'DOORLOCK','CLAW HAMMER','GLUES','PINCERS','SPANNERS','KNAPSACK SPRAYER','MASON CHISEL','CARPENTER CHISEL','MAUL HAMMER','DOOR CYLINDERS','DOOR HINGES','PAINT BRUSHES AND ROLLERS','CONTAINER LOCKS','SAWS','PADLOCKS','TILES CUTTERS','MALLETS','SCREWS','BOLTS AND NUTS','SILICON','LEVELS','DRAWER LOCKS'
+    ];
+
+    function renderGoods(){
+      const grid = document.getElementById('goodsGrid'); grid.innerHTML = '';
+      // split into 3 roughly equal columns
+      const colCount = 3; const per = Math.ceil(goods.length/colCount);
+      for(let c=0;c<colCount;c++){
+        const col = document.createElement('div');
+        col.style.display='flex'; col.style.flexDirection='column'; col.style.gap='12px';
+        const slice = goods.slice(c*per, c*per + per);
+        slice.forEach(item=>{
+          const box = document.createElement('div'); box.className='good';
+          const h = document.createElement('h3'); h.textContent = item.toUpperCase();
+          h.style.fontFamily = 'Poppins, Arial, sans-serif'; h.style.fontWeight='900';
+          const p = document.createElement('p'); p.textContent = 'Affordable price';
+          box.appendChild(h); box.appendChild(p); col.appendChild(box);
+        });
+        grid.appendChild(col);
+      }
+    }
+
+    // load profile if exists
+    window.addEventListener('load', ()=>{
+      const p = JSON.parse(localStorage.getItem('mj_profile')||'null');
+      if(p){ document.getElementById('userTag').textContent = (p.user||'GUEST').toUpperCase(); show('home'); }
+      else show('welcome');
+      renderGoods();
+    });
+
+    // close menu on outside click
+    document.addEventListener('click', (e)=>{ if(!menuDrop.contains(e.target) && !menuToggle.contains(e.target)) menuDrop.classList.remove('show'); });
+  </script>
+</body>
+</html>
